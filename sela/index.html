@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SELA — соєві свічки та кераміка ручної роботи</title>
+<meta name="description" content="SELA — соєві свічки, кераміка та подарункові набори ручної роботи. Концепт інтернет-магазину від Fata Digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="garland" aria-hidden="true"></div>
+<div class="topbar"><span>🎄 До Нового року <b id="cd">—</b> · Безкоштовна доставка Новою поштою від 1500 грн</span></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <button class="burger" aria-label="Меню" id="burger"><i></i></button>
+    <a href="#" class="logo">SELA</a>
+    <nav class="nav" id="nav">
+      <a href="#catalog" data-cat="candles">Свічки</a>
+      <a href="#catalog" data-cat="ceramics">Кераміка</a>
+      <a href="#catalog" data-cat="diffusers">Дифузори</a>
+      <a href="#gifts">Подарунки</a>
+      <a href="#about">Про нас</a>
+    </nav>
+    <div class="hdr-r">
+      <button class="snow-t" id="snowToggle" title="Сніг" aria-label="Увімкнути або вимкнути сніг">❄</button>
+      <button class="cart-btn" id="cartBtn">Кошик <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-t">
+      <div class="eye">Зимова колекція · 2026</div>
+      <h1>Тепло, яке<br>можна <em>подарувати</em></h1>
+      <p>Соєві свічки, кераміка та подарункові набори ручної роботи. Робимо в Україні невеликими партіями й пакуємо так, щоб одразу можна було дарувати.</p>
+      <div class="hero-b"><a href="#gifts" class="btn">Обрати подарунок</a><a href="#catalog" class="btn ghost">Увесь каталог</a></div>
+      <ul class="hero-f"><li><b>52</b> товари в наявності</li><li><b>1–2</b> дні доставка</li><li><b>14</b> днів на повернення</li></ul>
+    </div>
+    <div class="hero-img">
+      <img src="assets/hero.jpg" alt="Свічки SELA у скляних банках з білими етикетками">
+      <div class="hero-badge"><span>Подарункове<br>пакування</span><b>0 грн</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip"><div class="wrap strip-in">
+  <span>🕯 Натуральний соєвий віск</span><span>🌿 Бавовняний ґніт</span><span>🎁 Пакуємо як подарунок</span><span>🇺🇦 Зроблено в Україні</span>
+</div></section>
+
+<section id="gifts" class="gifts">
+  <div class="wrap">
+    <div class="sec-h"><div><div class="eye">До свят</div><h2>Подарункові набори</h2></div><p>Готові набори в коробці з листівкою. Можна додати власне побажання при оформленні.</p></div>
+    <div class="gift-grid" id="giftGrid"></div>
+  </div>
+</section>
+
+<section class="xmas">
+  <div class="wrap xmas-in">
+    <div class="xmas-t"><div class="eye light">Лімітована серія</div><h2>Аромати <em>Різдва</em></h2><p>Ялиця, хвоя з корицею, різдвяна ніч — 8 зимових свічок, які зникнуть разом зі снігом.</p><a href="#catalog" class="btn light" data-tag="Зима">Дивитися зимову серію</a></div>
+    <div class="xmas-img"><img loading="lazy" src="https://images.unsplash.com/photo-1577025728734-7ec67bdb97d0?w=1100&q=80&auto=format" alt="Червоні свічки біля новорічної ялинки"></div>
+  </div>
+</section>
+
+<section id="catalog" class="catalog">
+  <div class="wrap">
+    <div class="sec-h"><div><div class="eye">Каталог</div><h2>Усі товари</h2></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Пошук: кедр, ваза, набір…" aria-label="Пошук по каталогу">
+        <select id="sort" aria-label="Сортування"><option value="pop">Спершу популярні</option><option value="asc">Ціна: за зростанням</option><option value="desc">Ціна: за спаданням</option><option value="new">Новинки</option></select>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Нічого не знайшли. Спробуйте інший запит.</p>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap about-in">
+    <div class="about-imgs">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1595351298020-038700609878?w=700&h=860&fit=crop&q=80&auto=format" alt="Майстер працює з глиною">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1620140036708-455ed5c0426a?w=600&h=600&fit=crop&q=80&auto=format" alt="Кераміка на гончарному крузі">
+    </div>
+    <div class="about-t">
+      <div class="eye">Про SELA</div>
+      <h2>Повільні речі для <em>теплого дому</em></h2>
+      <p>Ми заливаємо свічки вручну з соєвого воску та бавовняного ґнота, а кераміку формуємо й випалюємо в невеликій майстерні. Кожна партія — до 50 штук, тому деякі аромати швидко закінчуються.</p>
+      <div class="steps"><div><b>01</b><span>Обираємо аромати з парфумерних олій</span></div><div><b>02</b><span>Заливаємо вручну й даємо дозріти 14 днів</span></div><div><b>03</b><span>Пакуємо в коробку з листівкою</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="info"><div class="wrap info-in">
+  <div><h3>Доставка</h3><p>Нова Пошта по всій Україні за 1–2 дні. Від 1500 грн — безкоштовно.</p></div>
+  <div><h3>Оплата</h3><p>Карткою онлайн, Apple Pay, Google Pay або під час отримання.</p></div>
+  <div><h3>Повернення</h3><p>14 днів на обмін і повернення товару без слідів використання.</p></div>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="wrap ftr-in">
+  <div><a href="#" class="logo">SELA</a><p>Соєві свічки та кераміка ручної роботи.</p></div>
+  <div class="ftr-l"><a href="#catalog">Каталог</a><a href="#gifts">Подарунки</a><a href="#about">Про нас</a></div>
+  <p class="made">Концепт-сайт інтернет-магазину · дизайн і розробка <a href="https://fatadigital.online" target="_blank" rel="noopener">Fata Digital</a></p>
+</div></footer>
+
+<!-- product modal -->
+<div class="modal" id="pm" hidden><div class="modal-bg" data-close></div>
+  <div class="modal-c pm-c" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <button class="x" data-close aria-label="Закрити">×</button>
+    <div class="pm-img"><img id="pmImg" alt=""></div>
+    <div class="pm-t">
+      <div class="eye" id="pmCat"></div>
+      <h3 id="pmName"></h3>
+      <div class="pm-sub" id="pmSub"></div>
+      <div class="pm-price"><b id="pmPrice"></b><s id="pmOld"></s></div>
+      <p class="pm-d" id="pmDesc"></p>
+      <label class="wrapgift"><input type="checkbox" id="pmWrap" checked> Подарункове пакування <span>безкоштовно</span></label>
+      <div class="pm-buy"><div class="qty"><button data-q="-1" aria-label="Менше">−</button><span id="pmQty">1</span><button data-q="1" aria-label="Більше">+</button></div><button class="btn" id="pmAdd">Додати в кошик</button></div>
+      <ul class="pm-i"><li>Відправка сьогодні при замовленні до 16:00</li><li>Нова Пошта · 1–2 дні</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- cart drawer -->
+<div class="drawer" id="drawer" hidden><div class="modal-bg" data-close></div>
+  <aside class="drawer-c" aria-label="Кошик">
+    <div class="dr-h"><h3>Кошик</h3><button class="x" data-close aria-label="Закрити">×</button></div>
+    <div class="ship"><span id="shipTxt"></span><div class="bar"><i id="shipBar"></i></div></div>
+    <div class="dr-items" id="drItems"></div>
+    <div class="dr-f">
+      <div class="tot"><span>Разом</span><b id="drTotal">0 грн</b></div>
+      <button class="btn full" id="toCheckout">Оформити замовлення</button>
+    </div>
+  </aside>
+</div>
+
+<!-- checkout -->
+<div class="modal" id="co" hidden><div class="modal-bg" data-close></div>
+  <div class="modal-c co-c" role="dialog" aria-modal="true" aria-labelledby="coH">
+    <button class="x" data-close aria-label="Закрити">×</button>
+    <form id="coForm" novalidate>
+      <h3 id="coH">Оформлення замовлення</h3>
+      <div class="f2"><label>Ім'я та прізвище<input required name="name" autocomplete="name"></label><label>Телефон<input required name="phone" type="tel" placeholder="+380" autocomplete="tel"></label></div>
+      <label>Місто<input required name="city" placeholder="Київ"></label>
+      <label>Відділення Нової Пошти<input required name="np" placeholder="№ 12"></label>
+      <label>Побажання в листівку <span class="opt">необов'язково</span><textarea name="note" rows="2" placeholder="З Новим роком!"></textarea></label>
+      <div class="pay"><label><input type="radio" name="pay" checked> Картою онлайн</label><label><input type="radio" name="pay"> Під час отримання</label></div>
+      <div class="tot"><span>До сплати</span><b id="coTotal"></b></div>
+      <button class="btn full">Підтвердити замовлення</button>
+      <p class="demo">Це демо-версія магазину: замовлення не відправляється.</p>
+    </form>
+    <div class="done" id="coDone" hidden><div class="ok">✓</div><h3>Дякуємо за замовлення!</h3><p>У справжньому магазині тут прийшло б підтвердження в Telegram і на пошту, а менеджер зателефонував би протягом 15 хвилин.</p><button class="btn" data-close>Повернутися до покупок</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

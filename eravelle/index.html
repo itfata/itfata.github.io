@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ÉRAVELLE — Ready-to-wear, tailoring &amp; leather goods</title>
+<meta name="description" content="ÉRAVELLE — a concept luxury fashion store by Fata Digital: coats, tailoring, knitwear, evening wear and leather goods.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="hdr-l"><button class="ico" id="menuBtn" aria-label="Open menu"><i class="burger"></i><span class="hide-m">Menu</span></button><button class="ico hide-m" id="searchBtn"><i class="lens"></i>Search</button></div>
+  <a href="#/" class="logo">ÉRAVELLE</a>
+  <div class="hdr-r"><a class="hide-m" href="#/shop/all">Shop</a><button class="ico" id="wishBtn" aria-label="Wishlist"><span class="heart">♡</span><sup id="wishCount"></sup></button><button class="ico" id="bagBtn">Bag <span id="bagCount"></span></button></div>
+</header>
+
+<nav class="menu" id="menu" hidden>
+  <div class="menu-bg" data-close></div>
+  <div class="menu-c">
+    <button class="x" data-close aria-label="Close">×</button>
+    <a href="#/shop/all">All ready-to-wear</a>
+    <a href="#/shop/coats">Coats &amp; Trenches</a>
+    <a href="#/shop/tailoring">Tailoring</a>
+    <a href="#/shop/knitwear">Knitwear</a>
+    <a href="#/shop/dresses">Dresses &amp; Sets</a>
+    <a href="#/shop/men">Men</a>
+    <a href="#/shop/bags">Leather Goods</a>
+    <div class="menu-s"><a href="#/appointment">Book an appointment</a><span>Client services · +39 02 0000 0000</span></div>
+  </div>
+</nav>
+
+<div class="search" id="search" hidden><div class="search-c"><input id="sq" placeholder="Search coats, cashmere, bags…" aria-label="Search"><button class="x" data-close aria-label="Close">×</button></div><div class="search-r" id="sr"></div></div>
+
+<main id="app"></main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div><h4>Client Services</h4><a>Contact us</a><a>Delivery &amp; returns</a><a>Care guide</a></div>
+    <div><h4>The House</h4><a>The Atelier</a><a>Sustainability</a><a>Careers</a></div>
+    <div><h4>Newsletter</h4><p>Be the first to discover new collections.</p><form class="nl" onsubmit="event.preventDefault();this.innerHTML='<p>Thank you — you are on the list.</p>'"><input type="email" required placeholder="Email address" aria-label="Email"><button>Subscribe</button></form></div>
+  </div>
+  <div class="ftr-b"><span class="logo">ÉRAVELLE</span><span>Concept store · design &amp; development by <a href="https://fatadigital.online" target="_blank" rel="noopener">Fata Digital</a></span></div>
+</footer>
+
+<aside class="bag" id="bag" hidden><div class="bag-bg" data-close></div>
+  <div class="bag-c"><div class="bag-h"><h3>Shopping Bag</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="bag-i" id="bagItems"></div>
+  <div class="bag-f"><div class="row"><span>Subtotal</span><b id="bagSub"></b></div><div class="row small"><span>Delivery</span><span>Complimentary</span></div><button class="btn full" id="checkoutBtn">Proceed to checkout</button><p class="note">Complimentary gift packaging with every order.</p></div></div>
+</aside>
+
+<div class="modal" id="co" hidden><div class="bag-bg" data-close></div>
+  <div class="modal-c"><button class="x" data-close aria-label="Close">×</button>
+    <form id="coForm" novalidate>
+      <h3>Checkout</h3>
+      <div class="f2"><label>First name<input required autocomplete="given-name"></label><label>Last name<input required autocomplete="family-name"></label></div>
+      <label>Email<input required type="email" autocomplete="email"></label>
+      <label>Address<input required autocomplete="street-address"></label>
+      <div class="f2"><label>City<input required autocomplete="address-level2"></label><label>Country<select><option>Italy</option><option>France</option><option>Germany</option><option>Romania</option><option>Ukraine</option><option>United Kingdom</option></select></label></div>
+      <div class="row"><span>Total</span><b id="coTotal"></b></div>
+      <button class="btn full">Place order</button>
+      <p class="note">Demo store — no order will be placed and no payment is taken.</p>
+    </form>
+    <div class="done" id="coDone" hidden><h3>Thank you</h3><p>In a live store, your confirmation would arrive by email and a client advisor would contact you within the hour.</p><button class="btn" data-close>Continue shopping</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
