@@ -200,5 +200,7 @@ input.err{border-color:#b0413e}
   .search{padding:20px 18px}.search-c input{font-size:22px}
   .tabs{justify-content:flex-start;gap:18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .tabs a{white-space:nowrap}
+  .cols{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.cols button{white-space:nowrap}
+  .fbar{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
