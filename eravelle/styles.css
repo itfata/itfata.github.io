@@ -1,6 +1,6 @@
-:root{--ink:#161a18;--paper:#f4f4ef;--white:#fbfbf8;--dim:#6f756f;--line:#e2e2dc;--acc:#9cc6ee;--tile:#efeee9}
+:root{--ink:#111;--paper:#f6f5f3;--white:#fff;--dim:#767676;--line:#e6e4e0;--acc:#c9b99b;--tile:#f2f0ec}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:Jost,system-ui,sans-serif;background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none;cursor:pointer}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -204,3 +204,15 @@ input.err{border-color:#b0413e}
   .fbar{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 2026-12-03: own typography, no blue */
+.logo,.cap h1,.sel h2,.h2,.edit h2,.shop-h h1,.info h1,.appt h1,.modal h3,.done h3,.bag-h h3,.menu-c,.tile p,.pc h3{font-family:"Tenor Sans",Jost,sans-serif;font-weight:400}
+.logo{letter-spacing:.42em;margin-right:-.42em}
+.cap h1{letter-spacing:.06em;text-transform:uppercase;font-size:clamp(24px,2.6vw,36px)}
+.sel h2,.h2,.edit h2,.shop-h h1{letter-spacing:.02em}
+.pc h3{font-size:13px;letter-spacing:.03em}
+.btn{border-radius:0;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:500}
+.edit .t{background:#111}
+.edit .t .eyb{color:var(--acc)}
+.edit .btn{background:#fff;color:#111}
+.ulink{letter-spacing:.06em}
